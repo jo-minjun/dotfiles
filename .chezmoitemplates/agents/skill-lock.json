@@ -20,12 +20,6 @@
     "hermes-agent"
   ],
   "skills": {
-    "brainstorming": {
-      "skillPath": "skills/brainstorming/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git"
-    },
     "databricks-core": {
       "skillPath": "skills/databricks-core/SKILL.md",
       "source": "databricks/databricks-agent-skills",
@@ -43,12 +37,6 @@
       "source": "databricks/databricks-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git"
-    },
-    "diagnosing-superpowers": {
-      "skillPath": "skills/diagnosing-superpowers/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git"
     },
     "dispatching-parallel-agents": {
       "skillPath": "skills/dispatching-parallel-agents/SKILL.md",
@@ -69,12 +57,6 @@
       "source": "anthropics/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/anthropics/skills.git"
-    },
-    "executing-plans": {
-      "skillPath": "skills/executing-plans/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git"
     },
     "figma-3d-transforms": {
       "skillPath": "skills/figma-3d-transforms/SKILL.md",
@@ -184,12 +166,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git"
     },
-    "finishing-a-development-branch": {
-      "skillPath": "skills/finishing-a-development-branch/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git"
-    },
     "frontend-design": {
       "pluginName": "example-skills",
       "skillPath": "skills/frontend-design/SKILL.md",
@@ -217,18 +193,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/anthropics/skills.git"
     },
-    "receiving-code-review": {
-      "skillPath": "skills/receiving-code-review/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git"
-    },
-    "requesting-code-review": {
-      "skillPath": "skills/requesting-code-review/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git"
-    },
     "skill-creator": {
       "pluginName": "example-skills",
       "skillPath": "skills/skill-creator/SKILL.md",
@@ -236,44 +200,14 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/anthropics/skills.git"
     },
-    "subagent-driven-development": {
-      "skillPath": "skills/subagent-driven-development/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git"
-    },
     "systematic-debugging": {
       "skillPath": "skills/systematic-debugging/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github",
       "sourceUrl": "https://github.com/obra/superpowers.git"
     },
-    "test-driven-development": {
-      "skillPath": "skills/test-driven-development/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git"
-    },
-    "using-git-worktrees": {
-      "skillPath": "skills/using-git-worktrees/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git"
-    },
-    "using-superpowers": {
-      "skillPath": "skills/using-superpowers/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git"
-    },
     "verification-before-completion": {
       "skillPath": "skills/verification-before-completion/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git"
-    },
-    "writing-plans": {
-      "skillPath": "skills/writing-plans/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github",
       "sourceUrl": "https://github.com/obra/superpowers.git"
