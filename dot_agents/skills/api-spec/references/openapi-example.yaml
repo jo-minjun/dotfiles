@@ -1,0 +1,131 @@
+# 견본: 주문 목록 API. 저장소의 기존 관례(경로, 봉투, 오류 형식)가 있으면 그것이 이 견본보다 우선한다.
+openapi: 3.0.3
+info:
+  title: 주문 API
+  version: 1.0.0
+  description: 주문 목록 화면이 부르는 API.
+  license:
+    name: Proprietary
+    url: https://shop.test/license
+servers:
+  - url: https://api.shop.test
+security:
+  - bearerAuth: []
+paths:
+  /orders:
+    get:
+      operationId: listOrders
+      summary: 주문 목록
+      description: 로그인한 사용자의 주문을 최근 주문 번호부터 돌려준다.
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          description: 이전 응답의 `nextCursor`. 없으면 첫 페이지.
+          schema:
+            type: string
+          example: "eyJvIjoxMDF9"
+        - name: size
+          in: query
+          required: false
+          description: 한 페이지의 개수. 기본 20, 최대 100.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: 주문 목록
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderPage"
+              examples:
+                withNextPage:
+                  summary: 다음 페이지가 있다
+                  value:
+                    items:
+                      - orderNo: "A-102"
+                        status: SHIPPED
+                        totalPrice: 15000
+                        shippedAt: "2026-12-05T10:00:00Z"
+                    nextCursor: "eyJvIjoxMDF9"
+                lastPage:
+                  summary: 마지막 페이지다
+                  value:
+                    items:
+                      - orderNo: "A-101"
+                        status: PAID
+                        totalPrice: 8000
+                        shippedAt: null
+                    nextCursor: null
+        "400":
+          description: size가 범위를 벗어났다. 클라이언트는 값을 고쳐 다시 부르지 않고 오류를 화면에 보인다.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                invalidSize:
+                  value:
+                    code: INVALID_SIZE
+                    message: "size는 1 이상 100 이하여야 한다"
+        "401":
+          description: 로그인이 필요하다. 클라이언트는 로그인 화면으로 보낸다.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                unauthorized:
+                  value:
+                    code: UNAUTHORIZED
+                    message: "로그인이 필요하다"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    OrderPage:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderSummary"
+        nextCursor:
+          type: string
+          nullable: true
+          description: 다음 페이지를 부를 때 쓰는 값. 마지막 페이지면 null.
+    OrderSummary:
+      type: object
+      required: [orderNo, status, totalPrice, shippedAt]
+      properties:
+        orderNo:
+          type: string
+          description: 화면의 "주문 번호".
+        status:
+          type: string
+          enum: [PAID, SHIPPED, CANCELED]
+          description: 화면의 상태 뱃지. 값이 늘 수 있으므로 클라이언트는 모르는 값을 "기타"로 보인다.
+        totalPrice:
+          type: integer
+          description: 결제 금액(원 단위 정수).
+        shippedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: 발송 시각. 상태가 SHIPPED일 때만 값이 있고 그 밖에는 null.
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          description: 오류 코드. 클라이언트가 분기에 쓴다.
+        message:
+          type: string
+          description: 사람이 읽는 설명. 화면에 그대로 보이지 않는다.

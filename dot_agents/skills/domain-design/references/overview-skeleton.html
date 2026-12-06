@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{기능 이름}}: 이해용 개요</title>
+<!-- 뼈대: {{...}} 자리를 채우고, 해당 없는 섹션은 지운다. 섹션은 서로 독립이라 하나만 떼어 써도 읽힌다. -->
+<style>
+  :root { --fg:#1f2328; --muted:#59636e; --line:#d1d9e0; --bg:#fff; --soft:#f6f8fa; --accent:#0969da; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.65 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:880px; margin:0 auto; padding:40px 20px 80px; }
+  h1 { font-size:28px; margin:0 0 8px; }
+  h2 { font-size:21px; margin:0 0 12px; padding-top:8px; }
+  section { margin:40px 0; padding-top:24px; border-top:1px solid var(--line); }
+  .conclusion { background:var(--soft); border-left:4px solid var(--accent); padding:16px 20px; border-radius:4px; }
+  .meta { color:var(--muted); font-size:14px; }
+  table { border-collapse:collapse; width:100%; font-size:15px; margin:12px 0; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); }
+  code { background:var(--soft); padding:1px 5px; border-radius:4px; font-size:90%; }
+  pre { background:var(--soft); padding:12px; border-radius:6px; overflow:auto; }
+  .mermaid { background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px; margin:12px 0; }
+  .tag { display:inline-block; padding:0 8px; border-radius:10px; font-size:13px; background:#ddf4ff; color:#0550ae; }
+  .warn { background:#fff8c5; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>{{기능 이름}}</h1>
+  <p class="meta">API 확정 {{날짜}} · DDL 승인 {{날짜}} · 정본: <code>openapi.yaml</code>, <code>ddl.sql</code>, <code>design.md</code></p>
+</header>
+
+<section id="conclusion">
+  <h2>결론</h2>
+  <div class="conclusion">
+    <ul>
+      <li>{{무엇을 만드는가 한 줄}}</li>
+      <li>{{핵심 선택 한 줄}}</li>
+      <li>{{사용자가 정해야 남은 것 한 줄}}</li>
+    </ul>
+  </div>
+</section>
+
+<section id="decisions">
+  <h2>결정과 이유</h2>
+  <p>각 칸과 개념이 왜 있는지 적는다. 나중에 "이거 왜 넣었더라"를 이 표로 찾는다.</p>
+  <table>
+    <tr><th>결정</th><th>왜 이 칸·개념이 있는가</th><th>누가 정함</th></tr>
+    <tr><td>{{결정}}</td><td>{{이유}}</td><td>{{사용자 / 기존 결정에서 따라 나옴 / 자료에서 확인 / 에이전트 추론 / 파생 / 기본값}}</td></tr>
+  </table>
+</section>
+
+<section id="screen-api">
+  <h2>화면 ↔ API</h2>
+  <table>
+    <tr><th>화면</th><th>항목</th><th>API · 필드</th><th>저장 위치 (테이블.컬럼)</th></tr>
+    <tr><td>{{화면 이름}}</td><td>{{화면 항목}}</td><td><code>{{GET /경로 · 필드}}</code></td><td><code>{{table.column}}</code></td></tr>
+  </table>
+</section>
+
+<section id="sequence">
+  <h2>흐름</h2>
+  <pre class="mermaid">
+sequenceDiagram
+  participant 앱
+  participant 서버
+  participant DB
+  앱->>서버: {{요청}}
+  서버->>DB: {{조회}}
+  DB-->>서버: {{결과}}
+  서버-->>앱: {{응답}}
+  </pre>
+</section>
+
+<section id="erd">
+  <h2>ERD</h2>
+  <pre class="mermaid">
+erDiagram
+  table_a ||--o{ table_b : has
+  table_a {
+    bigint id PK "내부 ID"
+  }
+  </pre>
+  <p class="meta">컬럼별 필요성 판정은 <code>erd.md</code> 에 있다.</p>
+</section>
+
+<section id="open-issues">
+  <h2>논의 필요</h2>
+  <table>
+    <tr><th>무엇을</th><th>누가 정해야 하나</th><th>지금 가정</th><th>바뀌면 영향</th></tr>
+    <tr class="warn"><td>{{항목}}</td><td>{{PO·PD 등}}</td><td>{{가정}}</td><td>{{영향}}</td></tr>
+  </table>
+</section>
+
+</main>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true });
+</script>
+</body>
+</html>
