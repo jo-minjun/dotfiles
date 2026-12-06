@@ -58,26 +58,8 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/anthropics/skills.git"
     },
-    "figma-3d-transforms": {
-      "skillPath": "skills/figma-3d-transforms/SKILL.md",
-      "source": "figma/mcp-server-guide",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/figma/mcp-server-guide.git"
-    },
     "figma-code-connect": {
       "skillPath": "skills/figma-code-connect/SKILL.md",
-      "source": "figma/mcp-server-guide",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/figma/mcp-server-guide.git"
-    },
-    "figma-code-workflows": {
-      "skillPath": "skills/figma-code-workflows/SKILL.md",
-      "source": "figma/mcp-server-guide",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/figma/mcp-server-guide.git"
-    },
-    "figma-create-new-file": {
-      "skillPath": "skills/figma-create-new-file/SKILL.md",
       "source": "figma/mcp-server-guide",
       "sourceType": "github",
       "sourceUrl": "https://github.com/figma/mcp-server-guide.git"
@@ -88,38 +70,8 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/figma/mcp-server-guide.git"
     },
-    "figma-generate-design": {
-      "skillPath": "skills/figma-generate-design/SKILL.md",
-      "source": "figma/mcp-server-guide",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/figma/mcp-server-guide.git"
-    },
-    "figma-generate-diagram": {
-      "skillPath": "skills/figma-generate-diagram/SKILL.md",
-      "source": "figma/mcp-server-guide",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/figma/mcp-server-guide.git"
-    },
-    "figma-generate-library": {
-      "skillPath": "skills/figma-generate-library/SKILL.md",
-      "source": "figma/mcp-server-guide",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/figma/mcp-server-guide.git"
-    },
-    "figma-generative-plugins": {
-      "skillPath": "skills/figma-generative-plugins/SKILL.md",
-      "source": "figma/mcp-server-guide",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/figma/mcp-server-guide.git"
-    },
     "figma-implement-motion": {
       "skillPath": "skills/figma-implement-motion/SKILL.md",
-      "source": "figma/mcp-server-guide",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/figma/mcp-server-guide.git"
-    },
-    "figma-shaders": {
-      "skillPath": "skills/figma-shaders/SKILL.md",
       "source": "figma/mcp-server-guide",
       "sourceType": "github",
       "sourceUrl": "https://github.com/figma/mcp-server-guide.git"
@@ -138,24 +90,6 @@
     },
     "figma-use": {
       "skillPath": "skills/figma-use/SKILL.md",
-      "source": "figma/mcp-server-guide",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/figma/mcp-server-guide.git"
-    },
-    "figma-use-figjam": {
-      "skillPath": "skills/figma-use-figjam/SKILL.md",
-      "source": "figma/mcp-server-guide",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/figma/mcp-server-guide.git"
-    },
-    "figma-use-motion": {
-      "skillPath": "skills/figma-use-motion/SKILL.md",
-      "source": "figma/mcp-server-guide",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/figma/mcp-server-guide.git"
-    },
-    "figma-use-slides": {
-      "skillPath": "skills/figma-use-slides/SKILL.md",
       "source": "figma/mcp-server-guide",
       "sourceType": "github",
       "sourceUrl": "https://github.com/figma/mcp-server-guide.git"
