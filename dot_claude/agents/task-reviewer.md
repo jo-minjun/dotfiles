@@ -1,6 +1,6 @@
 ---
 name: task-reviewer
-description: "Reviews one finished task of a big implementation plan: whether the task's diff matches its plan.md entry, whether tests check behavior through public interfaces with literal expectations, out-of-scope changes, and instruction-file code rules. Launched by the task-review skill. Read-only; returns a Korean findings list."
+description: "Reviews one finished task of a big implementation plan: whether the task's diff matches its plan.md entry, logic errors, whether tests check behavior through public interfaces with literal expectations, out-of-scope changes, and instruction-file code rules. Launched by the task-review skill. Read-only; returns a Korean findings list."
 tools: Read, Grep, Glob, Bash
 model: sonnet
 effort: medium
@@ -19,6 +19,7 @@ effort: medium
 ## 점검
 
 - 이 작업의 diff가 `plan.md` 의 해당 작업(파일, 인터페이스, 테스트)과 맞는가
+- 논리적 오류는 없는가
 - 테스트가 공개 인터페이스로 행동을 검증하는가. 기대값이 리터럴인가
 - 이 작업의 범위를 넘는 변경이 있는가
 - 지침 파일의 코드 규칙을 지켰는가

@@ -5,7 +5,7 @@ description: 큰 작업의 작업 하나가 끝났을 때 `task-reviewer` 에이
 
 # task-review: 큰 작업의 작업별 중간 리뷰
 
-`plan.md` 가 큰 작업으로 판정한 구현에서, 작업 하나가 끝날 때마다 그 작업의 변경만 가볍게 리뷰받는다. 버그 찾기는 최종 리뷰(`final-review` 의 `/code-review`)가 한다.
+`plan.md` 가 큰 작업으로 판정한 구현에서, 작업 하나가 끝날 때마다 그 작업의 변경만 가볍게 리뷰받는다. 변경 전체의 리뷰는 최종 리뷰(`final-review` 의 `/code-review`)가 한다.
 
 ## 1. 리뷰어 띄우기
 
