@@ -16,7 +16,7 @@ API 계약(OpenAPI YAML)을 먼저 정해 확정하고, 확정 즉시 클라이�
          → lint → 새 세션 리뷰(클라이언트 관점 포함) → ◆확정 → 클라이언트에 넘김(병렬 시작)
          → 내부 설계 grill(저장·재시도·실패 처리·정책)
          → 도메인 모델·용어집 → ERD·DDL → 새 세션 리뷰 → ◆DDL 승인 → 설계 문서 + 이해용 HTML
-         → 구현 계획 → ◆계획 승인 → TDD 구현
+         → 구현 계획 → ◆계획 승인 → TDD 구현 (큰 작업이면 작업마다 /code-review 중간 리뷰)
          → 최종 리뷰 → ◆PR 열기 승인 → CI → ◆머지 승인
 ```
 
@@ -31,7 +31,7 @@ API 계약(OpenAPI YAML)을 먼저 정해 확정하고, 확정 즉시 클라이�
 | 내부 설계 질문 | `grill` (`domain-design` 이 부름) | 내부 설계의 frontier가 비었고 사용자가 "됐다"고 했다 | — |
 | 도메인·DDL | `domain-design` | `domain.md`, `erd.md`, `ddl.sql` 이 있고 새 세션 리뷰를 처리했다 | ◆DDL 승인 |
 | 설계 문서 | `domain-design` | `design.md` 와 `overview.html` 이 있고 서로 어긋나지 않는다 | — |
-| 구현 계획 | `impl-plan` | `plan.md` 에 작업, 테스트 위치가 있다 | ◆계획 승인 |
+| 구현 계획 | `impl-plan` | `plan.md` 에 작업, 테스트 위치, 큰 작업 판정이 있다 | ◆계획 승인 |
 | 구현 | `tdd` | 계획의 작업이 모두 초록이고 `plan.md` 에 완료 표시가 있다 | — |
 | 마무리 | `final-review` | 리뷰 지적을 처리했다 | ◆PR 열기 승인 |
 | PR | `final-review` | PR이 열렸고 원격 CI가 통과했다 | ◆머지 승인 |
@@ -87,7 +87,7 @@ API 계약(OpenAPI YAML)을 먼저 정해 확정하고, 확정 즉시 클라이�
 | `erd.md`, `ddl.sql` | `domain-design` | ERD, DDL 전문, 컬럼별 필요성 표 |
 | `design.md` | `domain-design` | 설계 문서 |
 | `overview.html` | `domain-design` | 사용자가 이해하고 들어가기 위한 HTML 한 장 |
-| `plan.md` | `impl-plan` | 작업, 테스트 위치 |
+| `plan.md` | `impl-plan` | 작업, 테스트 위치, 큰 작업 판정 |
 | `reviews/*.md` | `api-spec`, `domain-design` (새 세션 리뷰), `final-review` | 리뷰 결과와 처리 |
 
 ## 지금 어느 단계인지 판단
