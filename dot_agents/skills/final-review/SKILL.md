@@ -33,7 +33,7 @@ description: 구현이 끝난 변경을 simplify, 4관점 리뷰, YAML·구현 �
 
 ## 2. 4관점 리뷰와 YAML·구현 대조
 
-관점별 리뷰어를 병렬로 띄운다. 새 컨텍스트이고 `fresh-review` 의 방식이다.
+관점별 리뷰어를 병렬로 띄운다. 새 컨텍스트이고 새 세션 리뷰(`../api-first/references/new-session-review.md`)의 방식이다.
 
 | 관점 | 태그 | 결과 파일 |
 |---|---|---|
@@ -42,7 +42,7 @@ description: 구현이 끝난 변경을 simplify, 4관점 리뷰, YAML·구현 �
 | 비즈니스 무결성 | [비즈니스] | `reviews/final-business.md` |
 | 데이터베이스 | [DB] | `reviews/final-db.md` |
 
-- 지시문은 `../fresh-review/references/reviewer-prompt.md` 를 쓰고, 종류는 `최종(<관점>)` 이다. 관점별 점검 목록은 `references/review-perspectives.md` 에 있다.
+- 지시문은 `../api-first/references/reviewer-prompt.md` 를 쓰고, 종류는 `최종(<관점>)` 이다. 관점별 점검 목록은 `references/review-perspectives.md` 에 있다.
 - 리뷰어에게 diff 범위, 작업 저장소 경로와 기준 커밋, `decisions.md`, `plan.md`, `openapi.yaml`, 사용자 지침 파일과 저장소 지침 파일을 넘긴다. 작성 세션의 대화 기록은 넘기지 않는다.
 - 변경에 DB가 없으면 [DB] 리뷰어를 띄우지 않고 이유를 적는다.
 - 지적에는 태그와 심각도(경고 / 주의 / 사소)를 붙인다.
@@ -53,7 +53,7 @@ description: 구현이 끝난 변경을 simplify, 4관점 리뷰, YAML·구현 �
 
 지적 전체를 한 번에 고친다. 순차로 여러 번 고치지 않는다.
 
-- 지적을 `fresh-review` 의 세 묶음으로 나눈다: 바로 고칠 것 / 고치지 않을 것 / 사용자가 정할 것.
+- 지적을 새 세션 리뷰(`../api-first/references/new-session-review.md` 5절)의 세 묶음으로 나눈다: 바로 고칠 것 / 고치지 않을 것 / 사용자가 정할 것.
 - 고치기 전에 각 지적을 지침 파일의 규칙과 대조한다. 지침이 금지한 것을 더하라는 지적은 고치지 않을 것으로 분류하고 이유에 규칙 위치를 쓴다.
 - 설계 결정, API 계약, DB 스키마, 범위를 바꾸는 지적은 고치지 않고 번호를 붙여 사용자에게 묻는다. 계약 위반(대조 불일치)은 구현을 계약에 맞춰 고친다. 계약을 바꿔야 하면 `api-spec` 의 확정 뒤 변경 절차로 간다.
 - 사용자가 정할 것에 답이 올 때까지 그 지적은 수정에서 보류한다.

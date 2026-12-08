@@ -1,6 +1,6 @@
 ---
 name: api-first
-description: API First 개발 흐름의 단계 순서, 관문, 산출물 폴더를 정하고 다음 단계 스킬을 부른다. 새 기능이나 API 개발을 시작할 때, 중단한 작업을 이어 갈 때, "지금 어느 단계지?"를 물을 때 쓴다.
+description: API First 개발 흐름의 단계 순서, 관문, 산출물 폴더를 정하고 다음 단계 스킬을 부른다. 새 기능이나 API 개발을 시작할 때, 중단한 작업을 이어 갈 때, "지금 어느 단계지?"를 물을 때, 스펙·DDL 문서의 "새 세션 리뷰"를 요청할 때 쓴다.
 ---
 
 # api-first: API First 개발 흐름
@@ -16,7 +16,7 @@ API 계약(OpenAPI YAML)을 먼저 정해 확정하고, 확정 즉시 클라이�
          → lint → 새 세션 리뷰(클라이언트 관점 포함) → ◆확정 → 클라이언트에 넘김(병렬 시작)
          → 내부 설계 grill(저장·재시도·실패 처리·정책)
          → 도메인 모델·용어집 → ERD·DDL → 새 세션 리뷰 → ◆DDL 승인 → 설계 문서 + 이해용 HTML
-         → 구현 계획 → ◆계획 승인 → TDD 구현 (큰 작업이면 작업마다 새 세션 리뷰)
+         → 구현 계획 → ◆계획 승인 → TDD 구현
          → 최종 리뷰 → ◆PR 열기 승인 → CI → ◆머지 승인
 ```
 
@@ -31,13 +31,13 @@ API 계약(OpenAPI YAML)을 먼저 정해 확정하고, 확정 즉시 클라이�
 | 내부 설계 질문 | `grill` (`domain-design` 이 부름) | 내부 설계의 frontier가 비었고 사용자가 "됐다"고 했다 | — |
 | 도메인·DDL | `domain-design` | `domain.md`, `erd.md`, `ddl.sql` 이 있고 새 세션 리뷰를 처리했다 | ◆DDL 승인 |
 | 설계 문서 | `domain-design` | `design.md` 와 `overview.html` 이 있고 서로 어긋나지 않는다 | — |
-| 구현 계획 | `impl-plan` | `plan.md` 에 작업, 테스트 위치, 큰 작업 판정이 있다 | ◆계획 승인 |
+| 구현 계획 | `impl-plan` | `plan.md` 에 작업, 테스트 위치가 있다 | ◆계획 승인 |
 | 구현 | `tdd` | 계획의 작업이 모두 초록이고 `plan.md` 에 완료 표시가 있다 | — |
 | 마무리 | `final-review` | 리뷰 지적을 처리했다 | ◆PR 열기 승인 |
 | PR | `final-review` | PR이 열렸고 원격 CI가 통과했다 | ◆머지 승인 |
 
 - `grill` 은 두 곳에서 불리고 부른 쪽이 범위를 준다: 스펙 초안 위(`api-spec` 이 부름, API 모양만)와 확정 뒤(`domain-design` 이 부름, 내부 설계).
-- 새 세션 리뷰는 `fresh-review` 가 한다. 스펙 확정 전, DDL 승인 전, 큰 작업의 작업별 리뷰에서 쓴다.
+- 새 세션 리뷰는 `references/new-session-review.md` 의 절차로 한다. 스펙 확정 전, DDL 승인 전에 쓴다. `final-review` 의 4관점 리뷰도 이 절차의 리뷰어 지시문과 지적 처리 규칙을 쓴다.
 - "흐름 안"은 새 기능·새 API로 전체 흐름을 시작했거나 사용자가 흐름 전체를 요청한 경우다. 그 밖은 "단독"이다. `api-first` 가 아래 표의 다른 행(DDL 요청 등)으로 시작 지점을 골랐어도 단독이다.
 - 중단한 작업을 이어 갈 때, 폴더의 `decisions.md` 의 `## 진행 상태` 에 흐름 기록(이해 확인, `grill 끝(스펙 초안 위)`, 스펙 확정 등)이 있으면 새 세션이어도 흐름 안이다. 흐름 기록이 없고 `DDL 단독` 같은 단독 기록만 있으면 단독이다.
 
@@ -53,6 +53,7 @@ API 계약(OpenAPI YAML)을 먼저 정해 확정하고, 확정 즉시 클라이�
 | 버그 수정 | `tdd` 로 재현 테스트부터, 끝에 `final-review` |
 | 구현이 끝난 변경의 마무리 | `final-review` |
 | 요구사항·설계를 따져 묻기 | `grill` |
+| 스펙(`openapi.yaml`)·DDL 문서의 새 세션 리뷰만 요청 | `references/new-session-review.md` |
 
 - 요청에 단계 이름이 없어도 위 표로 고른다.
 - 시작 지점 앞 단계는 건너뛴다. 앞 단계 산출물이 있으면 읽고, 없으면 "단독으로 불렸을 때"를 따른다.
@@ -86,8 +87,8 @@ API 계약(OpenAPI YAML)을 먼저 정해 확정하고, 확정 즉시 클라이�
 | `erd.md`, `ddl.sql` | `domain-design` | ERD, DDL 전문, 컬럼별 필요성 표 |
 | `design.md` | `domain-design` | 설계 문서 |
 | `overview.html` | `domain-design` | 사용자가 이해하고 들어가기 위한 HTML 한 장 |
-| `plan.md` | `impl-plan` | 작업, 테스트 위치, 큰 작업 판정 |
-| `reviews/*.md` | `fresh-review`, `final-review` | 리뷰 결과와 처리 |
+| `plan.md` | `impl-plan` | 작업, 테스트 위치 |
+| `reviews/*.md` | `api-spec`, `domain-design` (새 세션 리뷰), `final-review` | 리뷰 결과와 처리 |
 
 ## 지금 어느 단계인지 판단
 

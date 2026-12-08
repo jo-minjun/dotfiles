@@ -83,10 +83,10 @@ description: OpenAPI YAML 초안을 먼저 쓰고, 초안 위 grill, lint, 새 �
 
 ## 6. 새 세션 리뷰
 
-`fresh-review` 로 스펙을 리뷰받는다. 대상은 `openapi.yaml` 이고, 함께 넘길 것은 `decisions.md`, `context.md` 다.
+`../api-first/references/new-session-review.md` 의 절차로 스펙을 리뷰받는다. 대상은 `openapi.yaml` 이고, 함께 넘길 것은 `decisions.md`, `context.md` 다.
 
 - 리뷰어는 클라이언트 개발자 관점도 맡는다. 화면 대조표를 확인해 "화면에는 있는데 응답에 없는 값"을 확정 전에 잡는다.
-- 리뷰 결과 처리는 `fresh-review` 가 정한 대로 한다. 사용자가 정할 것은 번호로 묻는다.
+- 리뷰 결과 처리는 그 절차가 정한 대로 한다. 사용자가 정할 것은 번호로 묻는다.
 - 스펙을 바꾸면 lint를 다시 돌린다.
 - 완료 기준: 리뷰 결과가 `reviews/` 에 있고 모든 지적에 처리 방침이 있다.
 
