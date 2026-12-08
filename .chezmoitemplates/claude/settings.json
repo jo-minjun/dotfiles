@@ -1,5 +1,6 @@
 {
   "agentPushNotifEnabled": true,
+  "autoCompactWindow": 400000,
   "enabledPlugins": {
     "code-review@claude-plugins-official": true,
     "codex@openai-codex": true,
