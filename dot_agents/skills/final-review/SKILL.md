@@ -1,11 +1,11 @@
 ---
 name: final-review
-description: 구현이 끝난 변경을 simplify, 4관점 리뷰, YAML·구현 대조, 수정, 재리뷰를 거쳐 PR 열기 승인, CI, 머지 승인까지 마무리한다. 구현을 끝냈을 때, PR을 열기 전, 버그 수정을 마무리할 때 쓴다.
+description: 구현이 끝난 변경을 simplify, 내장 `/code-review`, YAML·구현 대조, 수정, 재리뷰를 거쳐 PR 열기 승인, CI, 머지 승인까지 마무리한다. 구현을 끝냈을 때, PR을 열기 전, 버그 수정을 마무리할 때 쓴다.
 ---
 
 # final-review: 구현 끝낸 변경의 마무리
 
-순서는 simplify → 4관점 리뷰와 YAML·구현 대조 → 수정 1회 → 범위를 좁힌 재리뷰 → ◆PR 열기 승인 → CI → ◆머지 승인이다.
+순서는 simplify → `/code-review` 와 YAML·구현 대조 → 수정 1회 → 범위를 좁힌 재리뷰 → ◆PR 열기 승인 → CI → ◆머지 승인이다.
 
 공통 규칙, 관문, 산출물 폴더, 단독 호출 방법은 `../api-first/SKILL.md` 를 따른다. 이 스킬이 따로 불렸으면 먼저 그 파일을 읽는다.
 
@@ -27,23 +27,13 @@ description: 구현이 끝난 변경을 simplify, 4관점 리뷰, YAML·구현 �
 - 범위는 바뀐 코드뿐이다. 바뀌지 않은 코드의 정리는 한 줄로 알린다.
 - 완료 기준: simplifier의 보고에 지적마다 고쳤거나 안 고친 이유가 있고, 전체 테스트가 초록이다.
 
-## 2. 4관점 리뷰와 YAML·구현 대조
+## 2. `/code-review` 와 YAML·구현 대조
 
-관점별 리뷰어를 병렬로 띄운다. 새 컨텍스트이고 새 세션 리뷰(`../api-first/references/new-session-review.md`)의 방식이다.
-
-| 관점 | 태그 | 결과 파일 |
-|---|---|---|
-| 코드 품질 | [품질] | `reviews/final-quality.md` |
-| 보안 | [보안] | `reviews/final-security.md` |
-| 비즈니스 무결성 | [비즈니스] | `reviews/final-business.md` |
-| 데이터베이스 | [DB] | `reviews/final-db.md` |
-
-- 지시문은 `../api-first/references/reviewer-prompt.md` 를 쓰고, 종류는 `최종(<관점>)` 이다. 관점별 점검 목록은 `references/review-perspectives.md` 에 있다.
-- 리뷰어에게 diff 범위, 작업 저장소 경로와 기준 커밋, `decisions.md`, `plan.md`, `openapi.yaml`, 사용자 지침 파일과 저장소 지침 파일을 넘긴다. 작성 세션의 대화 기록은 넘기지 않는다.
-- 변경에 DB가 없으면 [DB] 리뷰어를 띄우지 않고 이유를 적는다.
-- 지적에는 태그와 심각도(경고 / 주의 / 사소)를 붙인다.
+- 내장 `/code-review` 를 `xhigh` 로 돌린다. 대상은 0단계의 기준점부터 HEAD까지다(`/code-review xhigh <기준점>..HEAD`).
+- 지적마다 심각도(경고 / 주의 / 사소)를 붙여 `reviews/final-code-review.md` 에 적는다.
+- 같은 변경에 `/code-review` 를 따로 또 돌리지 않는다. 사용자나 봇이 PR 전에 `/code-review` 를 돌리라고 했어도 이 단계로 대신한다.
 - YAML·구현 대조는 `references/contract-check.md` 의 절차로 한다. 같은 시간에 병렬로 돌린다.
-- 완료 기준: 관점별 결과 파일이 있고, 대조 결과(일치 / 불일치 목록 / 대조 못 함과 이유)가 `reviews/final-contract.md` 에 있다.
+- 완료 기준: `reviews/final-code-review.md` 가 있고, 대조 결과(일치 / 불일치 목록 / 대조 못 함과 이유)가 `reviews/final-contract.md` 에 있다.
 
 ## 3. 수정 1회
 
@@ -59,7 +49,7 @@ description: 구현이 끝난 변경을 simplify, 4관점 리뷰, YAML·구현 �
 
 ## 4. 범위를 좁힌 재리뷰
 
-- 수정이 닿은 파일과 줄만 대상으로 새 컨텍스트 리뷰어 1개를 띄운다. 처음 리뷰한 관점 중 경고·주의가 있었던 관점을 지시문에 넣는다.
+- 3단계에서 고친 변경만 대상으로 `/code-review xhigh` 를 한 번 더 돌린다. 커밋 전이면 지금의 diff가 대상이다.
 - 결과는 `reviews/final-recheck.md` 다.
 - 새로 나온 지적은 한 번 더 고치지 않는다. 처리 이유와 함께 남은 지적으로 보고한다.
 - 새로 나온 경고는 사용자에게 알리고 고칠지 묻는다. 주의와 사소는 남은 지적으로 보고만 한다. 사용자가 고치라고 하면 그 경고만 고치고 전체 테스트를 다시 돌린다.

@@ -13,7 +13,7 @@
 | 스펙 | `openapi.yaml` | `api-spec` 의 확정 전 |
 | DDL | `ddl.sql`, `erd.md`, `domain.md` | `domain-design` 의 DDL 승인 전 |
 
-최종 리뷰는 `final-review` 가 맡는다. 거기서도 이 절차의 리뷰어 지시문(`references/reviewer-prompt.md`)을 쓴다. 결과 파일 이름은 `final-quality`, `final-security`, `final-business`, `final-db` 다.
+최종 리뷰는 `final-review` 가 내장 `/code-review` 로 한다. 지적 처리는 이 절차의 5절 규칙을 쓴다.
 
 ## 1. 대상과 종류 확인
 
