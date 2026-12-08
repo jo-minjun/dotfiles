@@ -16,7 +16,7 @@ API 계약(OpenAPI YAML)을 먼저 정해 확정하고, 확정 즉시 클라이�
          → lint → 새 세션 리뷰(클라이언트 관점 포함) → ◆확정 → 클라이언트에 넘김(병렬 시작)
          → 내부 설계 grill(저장·재시도·실패 처리·정책)
          → 도메인 모델·용어집 → ERD·DDL → 새 세션 리뷰 → ◆DDL 승인 → 설계 문서 + 이해용 HTML
-         → 구현 계획 → ◆계획 승인 → TDD 구현 (큰 작업이면 작업마다 /code-review 중간 리뷰)
+         → 구현 계획 → ◆계획 승인 → TDD 구현 (큰 작업이면 작업마다 task-review 중간 리뷰)
          → 최종 리뷰 → ◆PR 열기 승인 → CI → ◆머지 승인
 ```
 
@@ -88,7 +88,7 @@ API 계약(OpenAPI YAML)을 먼저 정해 확정하고, 확정 즉시 클라이�
 | `design.md` | `domain-design` | 설계 문서 |
 | `overview.html` | `domain-design` | 사용자가 이해하고 들어가기 위한 HTML 한 장 |
 | `plan.md` | `impl-plan` | 작업, 테스트 위치, 큰 작업 판정 |
-| `reviews/*.md` | `api-spec`, `domain-design` (새 세션 리뷰), `final-review` | 리뷰 결과와 처리 |
+| `reviews/*.md` | `api-spec`, `domain-design` (새 세션 리뷰), `task-review`, `final-review` | 리뷰 결과와 처리 |
 
 ## 지금 어느 단계인지 판단
 
