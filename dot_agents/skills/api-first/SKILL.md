@@ -32,7 +32,7 @@ API 계약(OpenAPI YAML)을 먼저 정해 확정하고, 확정 즉시 클라이�
 | 도메인·DDL | `domain-design` | `domain.md`, `erd.md`, `ddl.sql` 이 있고 새 세션 리뷰를 처리했다 | ◆DDL 승인 |
 | 설계 문서 | `domain-design` | `design.md` 와 `overview.html` 이 있고 서로 어긋나지 않는다 | — |
 | 구현 계획 | `impl-plan` | `plan.md` 에 작업, 테스트 위치, 큰 작업 판정이 있다 | ◆계획 승인 |
-| 구현 | `tdd` | 계획의 작업이 모두 초록이고 `plan.md` 에 완료 표시가 있다 | — |
+| 구현 | `tdd` (`implementer` 에이전트가 실행) | 계획의 작업이 모두 초록이고 `plan.md` 에 완료 표시가 있다 | — |
 | 마무리 | `final-review` | 리뷰 지적을 처리했다 | ◆PR 열기 승인 |
 | PR | `final-review` | PR이 열렸고 원격 CI가 통과했다 | ◆머지 승인 |
 
