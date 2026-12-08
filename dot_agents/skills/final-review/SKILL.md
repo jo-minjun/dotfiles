@@ -31,7 +31,6 @@ description: 구현이 끝난 변경을 simplify, 내장 `/code-review`, YAML·�
 
 - 내장 `/code-review` 를 `xhigh` 로 돌린다. 대상은 0단계의 기준점부터 HEAD까지다(`/code-review xhigh <기준점>..HEAD`).
 - 지적마다 심각도(경고 / 주의 / 사소)를 붙여 `reviews/final-code-review.md` 에 적는다.
-- 같은 변경에 `/code-review` 를 따로 또 돌리지 않는다. 사용자나 봇이 PR 전에 `/code-review` 를 돌리라고 했어도 이 단계로 대신한다.
 - YAML·구현 대조는 `references/contract-check.md` 의 절차로 한다. 같은 시간에 병렬로 돌린다.
 - 완료 기준: `reviews/final-code-review.md` 가 있고, 대조 결과(일치 / 불일치 목록 / 대조 못 함과 이유)가 `reviews/final-contract.md` 에 있다.
 
