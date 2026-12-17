@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문서 제목</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --primary: #cc785c; --primary-active: #a9583e;
+    --ink: #141413; --body: #3d3d3a; --body-strong: #252523; --muted: #6c6a64; --muted-soft: #8e8b82;
+    --hairline: #e6dfd8; --hairline-soft: #ebe6df; --rule: #cfc4b3;
+    --canvas: #faf9f5; --surface-soft: #f5f0e8; --surface-card: #efe9de; --surface-cream-strong: #e8e0d2;
+    --surface-dark: #181715; --surface-dark-elevated: #252320; --surface-dark-soft: #1f1e1b; --rule-dark: #3a3733;
+    --on-primary: #ffffff; --on-dark: #faf9f5; --on-dark-soft: #a09d96;
+    --accent-teal: #5db8a6; --accent-amber: #e8a55a; --success: #5db872; --warning: #d4a017; --error: #c64545;
+    --serif: "Noto Serif KR", "Tiempos Headline", Garamond, serif;
+    --sans: Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--body); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  a { color: var(--primary-active); text-underline-offset: 3px; }
+  ul { margin: 0; padding-left: 20px; } li { margin: 4px 0; }
+
+  .top { height: 64px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--hairline); }
+  .top .crumb { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .top .crumb span { color: var(--muted); font-weight: 400; }
+
+  .badge { display: inline-block; font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 9999px; background: var(--surface-card); color: var(--ink); }
+  .badge.coral { background: var(--primary-active); color: var(--on-primary); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+  .dot.ok { background: var(--success); } .dot.no { background: var(--error); } .dot.warn { background: var(--accent-amber); } .dot.none { background: var(--muted-soft); }
+
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; padding: 72px 0 64px; align-items: center; }
+  .eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.2; letter-spacing: -1px; color: var(--ink); margin: 0 0 20px; }
+  .lead { font-size: 17px; color: var(--body-strong); }
+  .context { margin-top: 16px; font-size: 14px; color: var(--muted); }
+  .stats { background: var(--surface-dark); color: var(--on-dark); border-radius: 16px; padding: 32px; }
+  .stat { display: grid; grid-template-columns: 112px 1fr; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule-dark); }
+  .stat:last-child { border-bottom: 0; }
+  .stat b { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1; letter-spacing: -1px; }
+  .stat .lbl { font-size: 15px; }
+  .stat .lbl small { display: block; color: var(--on-dark-soft); font-size: 13px; margin-top: 2px; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--hairline); }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.25; letter-spacing: -0.5px; color: var(--ink); margin: 0 0 8px; }
+  h3 { font-size: 18px; font-weight: 500; color: var(--ink); margin: 0 0 12px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+  .src { color: var(--muted); font-size: 13px; margin-top: 16px; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--surface-card); border-radius: 12px; padding: 32px; }
+  .card.line { background: var(--canvas); border: 1px solid var(--rule); }
+
+  code { font-family: var(--mono); font-size: 12.5px; background: var(--surface-soft); color: var(--body-strong); padding: 1px 6px; border-radius: 4px; word-break: break-all; }
+  .card code { background: var(--canvas); }
+
+  .tbl { border: 1px solid var(--rule); border-radius: 12px; overflow-x: auto; background: var(--canvas); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 13px; font-weight: 500; color: var(--muted); background: var(--surface-soft); padding: 12px 16px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--hairline); font-size: 14px; }
+  tr:last-child td { border-bottom: 0; }
+  td.key { font-weight: 500; color: var(--ink); white-space: nowrap; }
+  td ul { padding-left: 16px; }
+  .risk { color: var(--error); font-weight: 500; }
+
+  .diagram { background: var(--canvas); border: 1px solid var(--rule); border-radius: 12px; padding: 24px; overflow-x: auto; }
+  .diagram .mermaid { margin: 0; display: flex; justify-content: center; }
+
+  .callout { background: var(--primary-active); color: var(--on-primary); border-radius: 12px; padding: 40px 48px; margin-top: 24px; }
+  .callout h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; letter-spacing: -0.3px; color: var(--on-primary); margin: 0 0 14px; }
+  .callout code { background: rgba(255, 255, 255, 0.18); color: var(--on-primary); }
+
+  .dark { background: var(--surface-dark); color: var(--on-dark); border-radius: 12px; padding: 48px; margin: 56px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .dark h2, .dark h3 { color: var(--on-dark); }
+  .dark .row { padding: 14px 0; border-bottom: 1px solid var(--rule-dark); display: grid; grid-template-columns: 160px 1fr; gap: 16px; font-size: 14px; }
+  .dark .row:last-child { border-bottom: 0; }
+  .dark .row .k { font-weight: 500; }
+  .dark .row .v { color: var(--on-dark-soft); }
+  .dark code { background: var(--surface-dark-soft); color: var(--on-dark); }
+  pre.code { margin: 0; background: var(--surface-dark-soft); color: var(--on-dark); border-radius: 8px; padding: 20px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.6; }
+
+  .btn { font: 500 14px/1 var(--sans); height: 40px; padding: 0 20px; border-radius: 8px; cursor: pointer; border: 1px solid var(--primary-active); background: var(--primary-active); color: var(--on-primary); }
+  .btn:active { background: var(--primary); border-color: var(--primary); }
+  .btn.secondary { background: var(--canvas); color: var(--ink); border-color: var(--muted-soft); }
+  .toolbar { display: flex; gap: 8px; margin-bottom: 16px; }
+
+  details { border: 1px solid var(--rule); border-radius: 12px; background: var(--canvas); margin-bottom: 12px; }
+  details > summary { cursor: pointer; list-style: none; padding: 16px 20px; font-weight: 500; color: var(--ink); }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: "▸"; display: inline-block; width: 1.2em; color: var(--muted); transition: transform 0.15s; }
+  details[open] > summary::before { transform: rotate(90deg); }
+  details > .body { padding: 0 20px 20px 40px; }
+
+  footer { padding: 32px 0 64px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--hairline); }
+
+  @media (max-width: 960px) {
+    .hero, .dark { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; }
+    h1 { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="crumb">상위 주제 <span>/ 문서 이름</span></div>
+  <span class="badge">2026-01-01 기준</span>
+</header>
+
+<main class="wrap">
+
+  <!-- 결론: 첫 화면에 둔다 -->
+  <div class="hero">
+    <div>
+      <div class="eyebrow">분류</div>
+      <h1>문서 제목</h1>
+      <ul class="lead">
+        <li>결론 1</li>
+        <li>결론 2</li>
+        <li>결론 3</li>
+      </ul>
+      <ul class="context">
+        <li>배경: 이 문서를 만든 이유와 처음 보는 사람에게 필요한 맥락</li>
+      </ul>
+    </div>
+    <aside class="stats">
+      <div class="stat"><b>12</b><div class="lbl">핵심 수치 이름<small>잰 기간과 조건</small></div></div>
+      <div class="stat"><b>3</b><div class="lbl">핵심 수치 이름<small>잰 기간과 조건</small></div></div>
+    </aside>
+  </div>
+
+  <section>
+    <h2>카드 묶음 제목</h2>
+    <p class="sub">이 절에서 볼 것 한 줄</p>
+    <div class="cards">
+      <div class="card"><h3>항목 이름</h3><ul><li>내용</li><li>왜 필요한지</li></ul></div>
+      <div class="card"><h3>항목 이름</h3><ul><li>내용</li><li>왜 필요한지</li></ul></div>
+      <div class="card line"><h3>항목 이름</h3><ul><li>내용</li><li>예시: <code>value</code></li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>비교 표 제목</h2>
+    <p class="sub">비교 기준 한 줄</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>대상</th><th>상태</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td class="key">대상 A</td><td><span class="dot ok"></span>사용함</td><td>어디서 무엇을 어떻게 확인했는지</td></tr>
+          <tr><td class="key">대상 B</td><td><span class="dot no"></span>사용하지 않음</td><td><span class="risk">영향</span>: 무엇이 안 되는지</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">출처: 확인 방법 1–2줄</p>
+  </section>
+
+  <section>
+    <h2>흐름 그림 제목</h2>
+    <p class="sub">그림에서 볼 것 한 줄</p>
+    <div class="diagram">
+      <pre class="mermaid">
+sequenceDiagram
+  participant A as 호출하는 쪽
+  participant B as 서버
+  A->>B: 요청
+  B-->>A: 응답
+      </pre>
+    </div>
+
+    <div class="callout">
+      <h3>결정할 것</h3>
+      <ul>
+        <li>선택지 A: 내용과 영향</li>
+        <li>선택지 B: 내용과 영향</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="dark">
+    <div>
+      <h3>원문 예시</h3>
+      <pre class="code">{
+  "key": "value"
+}</pre>
+    </div>
+    <div>
+      <div class="row"><div class="k">필드</div><div class="v">없으면 무엇이 안 되는지</div></div>
+      <div class="row"><div class="k">필드</div><div class="v">없으면 무엇이 안 되는지</div></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>부가 정보</h2>
+    <p class="sub">핵심이 아닌 세부 값만 접어 둔다</p>
+    <div class="toolbar"><button class="btn secondary" type="button" id="toggle-all">전체 펼치기</button></div>
+    <details>
+      <summary>세부 항목 이름</summary>
+      <div class="body"><ul><li>세부 값</li></ul></div>
+    </details>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div>출처: 데이터·코드·문서 위치</div>
+</footer>
+
+<script>
+  const toggle = document.getElementById("toggle-all");
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      const all = [...document.querySelectorAll("details")];
+      const open = all.some((d) => !d.open);
+      all.forEach((d) => { d.open = open; });
+      toggle.textContent = open ? "전체 접기" : "전체 펼치기";
+    });
+  }
+</script>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    themeVariables: {
+      fontFamily: "Inter, Pretendard, sans-serif", fontSize: "14px",
+      background: "#faf9f5", textColor: "#3d3d3a", lineColor: "#6c6a64",
+      primaryColor: "#efe9de", primaryTextColor: "#141413", primaryBorderColor: "#cfc4b3",
+      secondaryColor: "#f5f0e8", tertiaryColor: "#faf9f5",
+      noteBkgColor: "#f5f0e8", noteTextColor: "#252523", noteBorderColor: "#cfc4b3",
+      actorBkg: "#efe9de", actorBorder: "#cfc4b3", actorTextColor: "#141413",
+      signalColor: "#3d3d3a", signalTextColor: "#252523"
+    }
+  });
+</script>
+</body>
+</html>
