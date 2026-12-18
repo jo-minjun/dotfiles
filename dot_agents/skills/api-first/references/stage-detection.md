@@ -22,6 +22,7 @@
 | 확정 기록, `handoff.md` 있음 | `domain-design` (내부 설계 질문부터) |
 | 확정 기록, `handoff.md` 없음 | `api-spec` (넘김 묶음부터) |
 | `openapi.yaml` 있음, 확정 기록 없음 | `api-spec` (이어서) |
+| `grill 끝(계획 전)` 기록, `plan.md` 와 `openapi.yaml` 없음 | `SKILL.md` 의 "계약 영향 판정"부터 |
 | `context.md` 있음, 이해 확인 기록 있음 | `api-spec` (초안부터) |
 | 이해 확인 기록만 있음(`context.md` 없음) | `api-spec` (초안부터) |
 | `context.md` 있음, 이해 확인 기록 없음 | `context-gathering` (이해 확인부터) |
