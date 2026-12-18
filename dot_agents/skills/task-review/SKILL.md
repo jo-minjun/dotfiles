@@ -16,6 +16,6 @@ description: 큰 작업의 작업 하나가 끝났을 때 `task-reviewer` 에이
 ## 2. 지적 처리
 
 - 결과를 산출물 폴더의 `reviews/task-<작업 이름>.md` 에 저장한다.
-- 지적은 `../api-first/references/new-session-review.md` 5절의 세 묶음(바로 고칠 것 / 고치지 않을 것 / 사용자가 정할 것)으로 처리한다.
+- 지적은 `../dev-flow/references/new-session-review.md` 5절의 세 묶음(바로 고칠 것 / 고치지 않을 것 / 사용자가 정할 것)으로 처리한다.
 - 고친 뒤 전체 테스트를 실행한다.
 - 완료 기준: 모든 지적에 처리 방침이 있고, 사용자가 정할 것에 답이 있고, 전체 테스트가 초록이다.

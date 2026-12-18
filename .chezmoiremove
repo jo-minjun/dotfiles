@@ -10,3 +10,5 @@ Shell/aliases
 .claude/agents/triple-lens-code-reviewer.md
 .config/nvim
 .tmux.conf
+.agents/skills/api-first
+.claude/skills/api-first

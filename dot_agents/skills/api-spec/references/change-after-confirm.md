@@ -8,7 +8,7 @@
 2. `decisions.md` 의 `## 진행 상태` 에 "확정 뒤 변경 중"과 날짜를 적는다. 중간에 끊겨도 확정되지 않은 `openapi.yaml` 을 계약으로 읽지 않게 하기 위해서다.
 3. `openapi.yaml` 을 고치고 lint를 다시 돌린다. lint 오류가 0이어야 한다.
 4. 이전 확정본(`confirmed/` 의 가장 최근 사본)과 고친 `openapi.yaml` 을 `oasdiff breaking` 으로 비교해 호환이 깨지는 변경 목록을 만든다. 도구 설치는 `../../final-review/references/contract-check.md` 를 따른다. 쓸 수 없으면 손으로 비교하고 그렇다고 적는다.
-5. 호환이 깨지는 변경 목록을 넣어 다시 확정을 묻는다. 관문 규칙은 `api-first` 의 "관문"이다.
+5. 호환이 깨지는 변경 목록을 넣어 다시 확정을 묻는다. 관문 규칙은 `dev-flow` 의 "관문"이다.
 6. 재확정이 거절되면 `openapi.yaml` 을 `confirmed/` 의 가장 최근 사본으로 되돌리고, 진행 상태에 "확정 뒤 변경 취소"와 날짜를 적는다. 고칠 것이 붙은 답이면 3단계로 돌아간다.
 7. 재확정되면 `openapi.yaml` 을 `confirmed/openapi-<확정일>.yaml` 로 복사한다. 같은 날 사본이 있으면 `-2`, `-3` 을 붙인다.
 8. `handoff.md` 의 변경 기록에 날짜, 바뀐 것, 이유, 알림 문안, 보낸 곳을 적는다.

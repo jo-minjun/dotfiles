@@ -7,7 +7,7 @@ description: OpenAPI YAML 초안을 먼저 쓰고, 초안 위 grill, lint, 새 �
 
 정본은 `openapi.yaml` 이다. 초안이 논의 도구이고, 확정하는 순간 클라이언트가 이 YAML로 병렬 개발을 시작한다.
 
-공통 규칙, 관문, 산출물 폴더, 단독 호출 방법은 `../api-first/SKILL.md` 를 따른다. 이 스킬이 따로 불렸으면 먼저 그 파일을 읽는다.
+공통 규칙, 관문, 산출물 폴더, 단독 호출 방법은 `../dev-flow/SKILL.md` 를 따른다. 이 스킬이 따로 불렸으면 먼저 그 파일을 읽는다.
 
 ## 스펙 모드
 
@@ -26,7 +26,7 @@ description: OpenAPI YAML 초안을 먼저 쓰고, 초안 위 grill, lint, 새 �
 
 ## 1. 입력 읽기
 
-- `context.md`, `decisions.md`, 화면(디자인)을 읽는다. `decisions.md` 가 없으면 `api-first` 의 규칙대로 만든다.
+- `context.md`, `decisions.md`, 화면(디자인)을 읽는다. `decisions.md` 가 없으면 `dev-flow` 의 규칙대로 만든다.
 - `context.md` 가 없으면 사용자가 준 화면과 요구로 "이렇게 이해함"(누가, 무엇을, 왜, 화면 흐름, 쓰는 용어)을 보여 주고 사용자가 틀린 것만 고치게 한다. 쓰는 방식과 초안을 같은 답에 낼지는 `../context-gathering/SKILL.md` 의 4절(자료 확인과 추론 구분, 이해 확인과 스펙 초안을 함께 낼지)을 따른다. 사용자가 확인하면 `decisions.md` 의 `## 진행 상태` 에 "이해 확인"과 날짜를 적는다. 초안 전에 끊겨도 같은 확인을 다시 받지 않기 위해서다.
 - 저장소의 기존 API 관례를 읽는다: 경로 규칙, 응답 봉투, 오류 형식, 페이지네이션, 필드 이름. 같은 뜻의 기존 필드 이름이 있으면 그것을 쓴다. 새 규칙을 만들지 않는다.
 - 따를 관례는 `decisions.md` 의 `## 결정` 표에 `자료에서 확인: 파일:줄` 로 적는다.
@@ -83,7 +83,7 @@ description: OpenAPI YAML 초안을 먼저 쓰고, 초안 위 grill, lint, 새 �
 
 ## 6. 새 세션 리뷰
 
-`../api-first/references/new-session-review.md` 의 절차로 스펙을 리뷰받는다. 대상은 `openapi.yaml` 이고, 함께 넘길 것은 `decisions.md`, `context.md` 다.
+`../dev-flow/references/new-session-review.md` 의 절차로 스펙을 리뷰받는다. 대상은 `openapi.yaml` 이고, 함께 넘길 것은 `decisions.md`, `context.md` 다.
 
 - 리뷰어는 클라이언트 개발자 관점도 맡는다. 화면 대조표를 확인해 "화면에는 있는데 응답에 없는 값"을 확정 전에 잡는다.
 - 리뷰 결과 처리는 그 절차가 정한 대로 한다. 사용자가 정할 것은 번호로 묻는다.
@@ -92,9 +92,9 @@ description: OpenAPI YAML 초안을 먼저 쓰고, 초안 위 grill, lint, 새 �
 
 ## 7. ◆확정
 
-사용자에게 확정을 묻는다. 통과 기준은 `api-first` 의 "관문"이다.
+사용자에게 확정을 묻는다. 통과 기준은 `dev-flow` 의 "관문"이다.
 
-- 질문에는 `openapi.yaml` 경로, 핵심 변경 요약(경로 목록과 as-is / to-be), 답 없이 기본값으로 둔 것, 저장소를 못 봐 임시로 정한 값, 아직 확인받지 않은 "확인할 이름", 남긴 lint 경고, 남은 `## 확정 뒤 정할 것` 과 `## 논의 필요` 를 쓴다. 확인 목록의 순서는 `api-first` 의 "관문 질문 쓰기"를 따른다.
+- 질문에는 `openapi.yaml` 경로, 핵심 변경 요약(경로 목록과 as-is / to-be), 답 없이 기본값으로 둔 것, 저장소를 못 봐 임시로 정한 값, 아직 확인받지 않은 "확인할 이름", 남긴 lint 경고, 남은 `## 확정 뒤 정할 것` 과 `## 논의 필요` 를 쓴다. 확인 목록의 순서는 `dev-flow` 의 "관문 질문 쓰기"를 따른다.
 - 확정 전에는 클라이언트에 넘기지 않는다.
 - 확정되면 `decisions.md` 의 승인 기록에 사용자의 말을 적고, `openapi.yaml` 을 `confirmed/openapi-<확정일>.yaml` 로 복사한다(같은 날 사본이 있으면 `-2`, `-3`). 확정 뒤 변경을 비교할 기준이다. 확정 질문에 올린 이름과 경고의 `누가 정함` 을 사용자 확인으로 고친다. 기본값과 임시 값은 `../grill/references/decisions-template.md` 의 쓰는 규칙대로 원래 표시를 남긴다.
 - 완료 기준: 승인 기록에 "스펙 확정"이 있고 `confirmed/` 에 사본이 있다.
