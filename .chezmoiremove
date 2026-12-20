@@ -38,3 +38,5 @@ Shell/aliases
 .claude/skills/receiving-code-review
 .agents/skills/using-git-worktrees
 .claude/skills/using-git-worktrees
+.agents/skills/dispatching-parallel-agents
+.claude/skills/dispatching-parallel-agents

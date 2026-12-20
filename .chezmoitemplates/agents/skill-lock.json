@@ -38,12 +38,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/databricks/databricks-agent-skills.git"
     },
-    "dispatching-parallel-agents": {
-      "skillPath": "skills/dispatching-parallel-agents/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git"
-    },
     "doc-coauthoring": {
       "pluginName": "example-skills",
       "skillPath": "skills/doc-coauthoring/SKILL.md",
