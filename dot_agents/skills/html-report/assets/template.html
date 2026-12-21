@@ -38,7 +38,7 @@
 
   .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; padding: 72px 0 64px; align-items: center; }
   .eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
-  h1 { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.2; letter-spacing: -1px; color: var(--ink); margin: 0 0 20px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.2; letter-spacing: -1px; color: var(--ink); margin: 0 0 20px; word-break: keep-all; }
   .lead { font-size: 17px; color: var(--body-strong); }
   .context { margin-top: 16px; font-size: 14px; color: var(--muted); }
   .stats { background: var(--surface-dark); color: var(--on-dark); border-radius: 16px; padding: 32px; }
@@ -228,6 +228,8 @@ sequenceDiagram
   mermaid.initialize({
     startOnLoad: true,
     theme: "base",
+    // 두 참여자에 걸친 메모는 참여자 간격으로 폭이 정해져서, 줄바꿈을 켜야 글자가 상자 안에 들어감
+    sequence: { wrap: true },
     themeVariables: {
       fontFamily: "Inter, Pretendard, sans-serif", fontSize: "14px",
       background: "#faf9f5", textColor: "#3d3d3a", lineColor: "#6c6a64",
