@@ -128,18 +128,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/anthropics/skills.git"
     },
-    "systematic-debugging": {
-      "skillPath": "skills/systematic-debugging/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git"
-    },
-    "verification-before-completion": {
-      "skillPath": "skills/verification-before-completion/SKILL.md",
-      "source": "obra/superpowers",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/obra/superpowers.git"
-    },
     "xlsx": {
       "pluginName": "document-skills",
       "skillPath": "skills/xlsx/SKILL.md",
