@@ -10,8 +10,8 @@
 |---|---|
 | "확정 뒤 변경 중" 기록, 그 뒤 재확정이나 "확정 뒤 변경 취소" 기록 없음 | `api-spec` (확정 뒤 변경 절차, `openapi.yaml` 과 가장 최근 사본을 비교해 이어 갈 단계부터). 끝나면 이 표를 다시 본다 |
 | 머지 승인 기록 | 끝났다고 알린다 |
-| PR 열기 승인 기록 | `final-review` (CI 확인과 머지 승인부터) |
-| `reviews/final-recheck.md` | `final-review` (PR 열기 승인부터) |
+| "PR 열림" 기록 | `final-review` (CI 확인과 머지 승인부터) |
+| `reviews/final-recheck.md` | `final-review` (로컬 검증과 커밋부터) |
 | 계획 승인 기록, `plan.md` 에 완료 표시 없는 작업 있음 | `tdd` |
 | 계획 승인 기록, 모든 작업에 완료 표시 | `final-review` |
 | `plan.md` 있음, 계획 승인 기록 없음 | `impl-plan` (승인 질문부터) |
