@@ -1,6 +1,6 @@
 ---
 name: api-spec
-description: OpenAPI YAML 초안을 먼저 쓰고, 초안 위 grill, lint, 새 세션 리뷰, 확정을 거쳐 클라이언트에 넘긴다. "API 스펙 이야기해보자", 화면이 부를 API 설계, 확정 뒤 계약 변경에 쓴다.
+description: API 스펙(OpenAPI YAML)을 써서 확정하고 클라이언트에 넘긴다. "API 스펙 이야기해보자", 화면이 부를 API 설계, 확정 뒤 계약 변경에 쓴다.
 ---
 
 # api-spec: 초안을 쓰고, 초안 위에서 묻고, 확정해 넘긴다

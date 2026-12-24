@@ -1,6 +1,6 @@
 ---
 name: final-review
-description: 구현이 끝난 변경을 simplify, 내장 `/code-review`, YAML·구현 대조, 수정, 재리뷰를 거쳐 PR 열기, CI, 머지 승인까지 마무리한다. 구현을 끝냈을 때, PR을 열기 전, 버그 수정을 마무리할 때 쓴다.
+description: 구현이 끝난 변경을 최종 리뷰부터 PR, 머지까지 마무리한다. 구현을 끝냈을 때, PR을 열기 전, 버그 수정을 마무리할 때 쓴다.
 ---
 
 # final-review: 구현 끝낸 변경의 마무리
